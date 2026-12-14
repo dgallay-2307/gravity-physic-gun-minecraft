@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.gmodguns.mixin.client",
+	"compatibilityLevel": "JAVA_17",
+	"client": [
+		"HeldItemFeatureRendererMixin",
+		"MinecraftClientMixin",
+		"MouseMixin",
+		"PlayerEntityRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

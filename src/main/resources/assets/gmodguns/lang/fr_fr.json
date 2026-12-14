@@ -1,0 +1,12 @@
+{
+	"itemGroup.gmodguns.main": "GMod Guns",
+	"category.gmodguns": "GMod Gravity & Physics Guns",
+	"key.gmodguns.rotate_unfreeze": "Physics Gun : Pivoter / Degeler",
+	"item.gmodguns.gravity_gun": "Gravity Gun",
+	"item.gmodguns.gravity_gun.tooltip.1": "Maintenir clic droit : Attraper et lancer a la souris (30 blocs)",
+	"item.gmodguns.gravity_gun.tooltip.2": "Clic gauche : Propulser la cible / Impulsion",
+	"item.gmodguns.physics_gun": "Physics Gun",
+	"item.gmodguns.physics_gun.tooltip.1": "Maintenir clic droit : Attraper et projeter a la souris (60 blocs)",
+	"item.gmodguns.physics_gun.tooltip.2": "Molette : Distance | Maintenir R + Souris/Molette : Pivoter",
+	"item.gmodguns.physics_gun.tooltip.3": "Clic gauche : Figer dans les airs | R : Degeler la cible"
+}

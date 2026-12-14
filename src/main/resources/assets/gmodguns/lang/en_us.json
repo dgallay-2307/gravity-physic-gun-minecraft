@@ -1,0 +1,12 @@
+{
+	"itemGroup.gmodguns.main": "GMod Guns",
+	"category.gmodguns": "GMod Gravity & Physics Guns",
+	"key.gmodguns.rotate_unfreeze": "Physics Gun: Rotate / Unfreeze",
+	"item.gmodguns.gravity_gun": "Gravity Gun",
+	"item.gmodguns.gravity_gun.tooltip.1": "Hold Right-Click: Grab & flick-throw entity or block (30 blocks)",
+	"item.gmodguns.gravity_gun.tooltip.2": "Left-Click: Launch held target / Punt",
+	"item.gmodguns.physics_gun": "Physics Gun",
+	"item.gmodguns.physics_gun.tooltip.1": "Hold Right-Click: Grab & fling entity or block (60 blocks)",
+	"item.gmodguns.physics_gun.tooltip.2": "Scroll: Distance | Hold R + Mouse/Scroll: Rotate",
+	"item.gmodguns.physics_gun.tooltip.3": "Left-Click: Freeze in mid-air | R: Unfreeze target"
+}
