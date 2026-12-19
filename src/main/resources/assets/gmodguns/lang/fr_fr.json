@@ -1,12 +1,17 @@
 {
 	"itemGroup.gmodguns.main": "GMod Guns",
-	"category.gmodguns": "GMod Gravity & Physics Guns",
+	"category.gmodguns": "GMod Gravity, Physics & Portal Guns",
 	"key.gmodguns.rotate_unfreeze": "Physics Gun : Pivoter / Degeler",
+	"key.gmodguns.close_portals": "Portal Gun : Fermer les portails actifs",
 	"item.gmodguns.gravity_gun": "Gravity Gun",
 	"item.gmodguns.gravity_gun.tooltip.1": "Maintenir clic droit : Attraper et lancer a la souris (30 blocs)",
 	"item.gmodguns.gravity_gun.tooltip.2": "Clic gauche : Propulser la cible / Impulsion",
 	"item.gmodguns.physics_gun": "Physics Gun",
 	"item.gmodguns.physics_gun.tooltip.1": "Maintenir clic droit : Attraper et projeter a la souris (60 blocs)",
 	"item.gmodguns.physics_gun.tooltip.2": "Molette : Distance | Maintenir R + Souris/Molette : Pivoter",
-	"item.gmodguns.physics_gun.tooltip.3": "Clic gauche : Figer dans les airs | R : Degeler la cible"
+	"item.gmodguns.physics_gun.tooltip.3": "Clic gauche : Figer dans les airs | R : Degeler la cible",
+	"item.gmodguns.portal_gun": "Portal Gun",
+	"item.gmodguns.portal_gun.tooltip.1": "Clic gauche : Tirer Portail Bleu | Clic droit : Tirer Portail Orange",
+	"item.gmodguns.portal_gun.tooltip.2": "G : Fermer les deux portails actifs",
+	"item.gmodguns.portal_gun.tooltip.3": "Ce qui entre vite ressort vite !"
 }

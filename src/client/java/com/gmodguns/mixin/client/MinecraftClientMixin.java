@@ -3,6 +3,7 @@ package com.gmodguns.mixin.client;
 import com.gmodguns.client.input.GunInputHandler;
 import com.gmodguns.item.GravityGunItem;
 import com.gmodguns.item.PhysicsGunItem;
+import com.gmodguns.item.PortalGunItem;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.item.Item;
@@ -32,7 +33,7 @@ public abstract class MinecraftClientMixin {
 	private void gmodguns$onHandleBlockBreaking(boolean breaking, CallbackInfo ci) {
 		if (this.player != null) {
 			Item item = this.player.getMainHandStack().getItem();
-			if (item instanceof GravityGunItem || item instanceof PhysicsGunItem) {
+			if (item instanceof GravityGunItem || item instanceof PhysicsGunItem || item instanceof PortalGunItem) {
 				ci.cancel();
 			}
 		}

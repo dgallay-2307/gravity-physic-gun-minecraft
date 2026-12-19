@@ -4,7 +4,9 @@ import com.gmodguns.client.network.ModClientNetworking;
 import com.gmodguns.client.state.ClientHoldState;
 import com.gmodguns.item.GravityGunItem;
 import com.gmodguns.item.PhysicsGunItem;
+import com.gmodguns.item.PortalGunItem;
 import com.gmodguns.physics.GunType;
+import com.gmodguns.portal.PortalColor;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -34,11 +36,19 @@ public final class GunInputHandler {
 			return;
 		}
 
+		// Dedicated key (G) closes the player's active portals at any time
+		if (client.currentScreen == null && ModKeyBindings.CLOSE_PORTALS_KEY != null) {
+			while (ModKeyBindings.CLOSE_PORTALS_KEY.wasPressed()) {
+				ModClientNetworking.sendPortalClear();
+			}
+		}
+
 		ItemStack mainHand = client.player.getMainHandStack();
 		Item item = mainHand.getItem();
 		boolean holdingGravityGun = item instanceof GravityGunItem;
 		boolean holdingPhysicsGun = item instanceof PhysicsGunItem;
-		boolean holdingAnyGun = holdingGravityGun || holdingPhysicsGun;
+		boolean holdingPortalGun = item instanceof PortalGunItem;
+		boolean holdingAnyGun = holdingGravityGun || holdingPhysicsGun || holdingPortalGun;
 
 		if (!holdingAnyGun || client.currentScreen != null) {
 			if (wasUsePressed) {
@@ -53,9 +63,24 @@ public final class GunInputHandler {
 			return;
 		}
 
+		boolean usePressed = client.options.useKey.isPressed();
+
+		if (holdingPortalGun) {
+			// Right-Click fires Orange Portal projectile
+			if (usePressed && !wasUsePressed && actionCooldownTicks <= 0) {
+				ModClientNetworking.sendPortalFire(PortalColor.ORANGE);
+				client.player.swingHand(Hand.MAIN_HAND);
+				actionCooldownTicks = 5;
+			}
+			wasUsePressed = usePressed;
+			wasRotateKeyPressed = false;
+			pendingDeltaYaw = 0.0f;
+			pendingDeltaPitch = 0.0f;
+			return;
+		}
+
 		GunType activeGunType = holdingPhysicsGun ? GunType.PHYSICS : GunType.GRAVITY;
 
-		boolean usePressed = client.options.useKey.isPressed();
 		if (usePressed && !wasUsePressed) {
 			ModClientNetworking.sendGrabStart(activeGunType);
 		} else if (!usePressed && wasUsePressed) {
@@ -82,7 +107,6 @@ public final class GunInputHandler {
 		if (holdingPhysicsGun && rotateKeyPressed && !wasRotateKeyPressed && !isHoldingWithPhysicsGun(client)) {
 			ModClientNetworking.sendPhysicsUnfreezeRay();
 		}
-		// Drain click counter so KeyBinding doesn't queue stale presses
 		if (ModKeyBindings.ROTATE_UNFREEZE_KEY != null) {
 			while (ModKeyBindings.ROTATE_UNFREEZE_KEY.wasPressed()) {
 				// handled by rising edge above
@@ -115,6 +139,15 @@ public final class GunInputHandler {
 			return true;
 		}
 
+		if (item instanceof PortalGunItem) {
+			if (actionCooldownTicks <= 0) {
+				ModClientNetworking.sendPortalFire(PortalColor.BLUE);
+				client.player.swingHand(Hand.MAIN_HAND);
+				actionCooldownTicks = 5;
+			}
+			return true;
+		}
+
 		return false;
 	}
 
@@ -123,7 +156,7 @@ public final class GunInputHandler {
 			return false;
 		}
 		Item item = client.player.getMainHandStack().getItem();
-		return item instanceof GravityGunItem || item instanceof PhysicsGunItem;
+		return item instanceof GravityGunItem || item instanceof PhysicsGunItem || item instanceof PortalGunItem;
 	}
 
 	public static boolean isHoldingWithPhysicsGun(MinecraftClient client) {

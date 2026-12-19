@@ -2,6 +2,7 @@ package com.gmodguns.mixin.client;
 
 import com.gmodguns.item.GravityGunItem;
 import com.gmodguns.item.PhysicsGunItem;
+import com.gmodguns.item.PortalGunItem;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.render.entity.PlayerEntityRenderer;
 import net.minecraft.client.render.entity.model.BipedEntityModel;
@@ -18,7 +19,7 @@ public abstract class PlayerEntityRendererMixin {
 	private static void gmodguns$getArmPose(AbstractClientPlayerEntity player, Hand hand,
 											CallbackInfoReturnable<BipedEntityModel.ArmPose> cir) {
 		Item item = player.getStackInHand(hand).getItem();
-		if (item instanceof GravityGunItem || item instanceof PhysicsGunItem) {
+		if (item instanceof GravityGunItem || item instanceof PhysicsGunItem || item instanceof PortalGunItem) {
 			cir.setReturnValue(BipedEntityModel.ArmPose.BOW_AND_ARROW);
 		}
 	}

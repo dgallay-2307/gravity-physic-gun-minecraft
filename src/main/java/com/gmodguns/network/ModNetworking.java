@@ -3,12 +3,15 @@ package com.gmodguns.network;
 import com.gmodguns.GModGunsMod;
 import com.gmodguns.physics.GrabManager;
 import com.gmodguns.physics.GunType;
+import com.gmodguns.portal.PortalColor;
+import com.gmodguns.portal.PortalManager;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.Vec3d;
 
 import java.util.UUID;
 
@@ -20,8 +23,11 @@ public final class ModNetworking {
 	public static final Identifier C2S_PHYSICS_ROTATE = GModGunsMod.id("physics_rotate");
 	public static final Identifier C2S_PHYSICS_FREEZE = GModGunsMod.id("physics_freeze");
 	public static final Identifier C2S_PHYSICS_UNFREEZE_RAY = GModGunsMod.id("physics_unfreeze_ray");
+	public static final Identifier C2S_PORTAL_FIRE = GModGunsMod.id("portal_fire");
+	public static final Identifier C2S_PORTAL_CLEAR = GModGunsMod.id("portal_clear");
 
 	public static final Identifier S2C_HOLD_STATE = GModGunsMod.id("hold_state");
+	public static final Identifier S2C_PORTAL_VELOCITY = GModGunsMod.id("portal_velocity");
 
 	private ModNetworking() {
 	}
@@ -58,6 +64,15 @@ public final class ModNetworking {
 		ServerPlayNetworking.registerGlobalReceiver(C2S_PHYSICS_UNFREEZE_RAY, (server, player, handler, buf, responseSender) -> {
 			server.execute(() -> GrabManager.handlePhysicsUnfreezeRay(player));
 		});
+
+		ServerPlayNetworking.registerGlobalReceiver(C2S_PORTAL_FIRE, (server, player, handler, buf, responseSender) -> {
+			PortalColor color = PortalColor.fromId(buf.readByte());
+			server.execute(() -> PortalManager.handleFirePortal(player, color));
+		});
+
+		ServerPlayNetworking.registerGlobalReceiver(C2S_PORTAL_CLEAR, (server, player, handler, buf, responseSender) -> {
+			server.execute(() -> PortalManager.handleClearPortals(player));
+		});
 	}
 
 	public static void broadcastHoldState(ServerWorld world, UUID holderUuid, boolean holding, int entityId, GunType gunType) {
@@ -73,5 +88,13 @@ public final class ModNetworking {
 		buf.writeVarInt(entityId);
 		buf.writeByte(gunType.getId());
 		ServerPlayNetworking.send(recipient, S2C_HOLD_STATE, buf);
+	}
+
+	public static void sendPortalVelocity(ServerPlayerEntity player, Vec3d velocity) {
+		PacketByteBuf buf = PacketByteBufs.create();
+		buf.writeDouble(velocity.x);
+		buf.writeDouble(velocity.y);
+		buf.writeDouble(velocity.z);
+		ServerPlayNetworking.send(player, S2C_PORTAL_VELOCITY, buf);
 	}
 }

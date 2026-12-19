@@ -1,6 +1,8 @@
 package com.gmodguns.physics;
 
 import com.gmodguns.entity.GrabbedBlockEntity;
+import com.gmodguns.entity.PortalEntity;
+import com.gmodguns.entity.PortalProjectileEntity;
 import com.gmodguns.item.GravityGunItem;
 import com.gmodguns.item.PhysicsGunItem;
 import com.gmodguns.network.ModNetworking;
@@ -571,7 +573,7 @@ public final class GrabManager {
 		if (candidate == player || !candidate.isAlive() || candidate.isSpectator()) {
 			return false;
 		}
-		if (candidate instanceof PlayerEntity) {
+		if (candidate instanceof PlayerEntity || candidate instanceof PortalEntity || candidate instanceof PortalProjectileEntity) {
 			return false;
 		}
 		if (candidate instanceof EnderDragonEntity || candidate instanceof EnderDragonPart) {
